@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmnezaVPN | @vpnclientpro3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes spinLight {
+      from {
+        --angle: 0deg;
+      }
+      to {
+        --angle: 360deg;
+      }
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      background: #020817 url("1000064988.png") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 8, 23, 0.80) 0%,
+        rgba(2, 8, 23, 0.68) 50%,
+        rgba(2, 8, 23, 0.88) 100%
+      );
+      backdrop-filter: blur(4px);
+      z-index: 0;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* کلاس رقص نور رنگی چرخان */
+    .rgb-box {
+      position: relative;
+      border-radius: 22px;
+      padding: 2.5px;
+      background: conic-gradient(
+        from var(--angle),
+        #00f2ff,
+        #3b82f6,
+        #a855f7,
+        #ec4899,
+        #f59e0b,
+        #22c55e,
+        #00f2ff
+      );
+      animation: spinLight 4s linear infinite;
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.25);
+    }
+
+    .rgb-btn {
+      position: relative;
+      border-radius: 12px;
+      padding: 2px;
+      background: conic-gradient(
+        from var(--angle),
+        #00f2ff,
+        #6366f1,
+        #ec4899,
+        #00f2ff
+      );
+      animation: spinLight 3s linear infinite;
+      display: inline-flex;
+    }
+
+    .rgb-btn > a,
+    .rgb-btn > button {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* نوار بالا و پایین */
+    .channel-bar {
+      width: 100%;
+      padding: 14px 20px;
+      background: rgba(4, 15, 38, 0.85);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.35);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 170, 255, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    footer.channel-bar {
+      position: relative;
+      border-bottom: none;
+      border-top: 1px solid rgba(0, 212, 255, 0.35);
+    }
+
+    .channel-id {
+      direction: ltr;
+      font-weight: bold;
+      font-size: 1.08rem;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-enter {
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      color: #ffffff;
+    }
+
+    .btn-guide {
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+    }
+
+    .btn-copy {
+      background: rgba(15, 23, 42, 0.92);
+      color: #e0f2fe;
+    }
+
+    .btn-copy:hover,
+    .btn-guide:hover,
+    .btn-enter:hover {
+      opacity: 0.92;
+    }
+
+    /* بخش مرکزی */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 36px 16px 50px;
+    }
+
+    .box-wrap {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .card {
+      width: 100%;
+      background: rgba(5, 16, 38, 0.94);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .card h1 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #e2e8f0, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn-download {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+      color: #fff;
+    }
+
+    .status {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      margin-top: 16px;
+      direction: ltr;
+    }
+
+    /* بخش آموزش استفاده از بکاپ */
+    .guide-card {
+      text-align: right;
+      scroll-margin-top: 90px;
+    }
+
+    .guide-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      text-align: center;
+      color: #38bdf8;
+    }
+
+    .guide-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .guide-steps li {
+      position: relative;
+      padding: 12px 44px 12px 14px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+
+    .guide-steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      right: 12px;
+      top: 13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00d4ff, #a855f7);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guide-note {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px dashed rgba(56, 189, 248, 0.5);
+      color: #bae6fd;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    /* پیام کپی شد */
+    .toast {
+      position: fixed;
+      bottom: 85px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 560px) {
+      .channel-bar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .btn-group {
+        width: 100%;
+        justify-content: center;
+      }
+      .rgb-btn {
+        flex: 1;
+        min-width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نوار بالای صفحه -->
+  <header class="channel-bar">
+    <div class="channel-id">@vpnclientpro3</div>
+    <div class="btn-group">
+      <div class="rgb-btn">
+        <a class="btn btn-guide" href="#backup-guide">آموزش بکاپ</a>
+      </div>
+      <div class="rgb-btn">
+        <a class="btn btn-enter" href="https://t.me/vpnclientpro3" target="_blank" rel="noopener">ورود به کانال</a>
+      </div>
+      <div class="rgb-btn">
+        <button class="btn btn-copy" type="button" onclick="copyChannelId()">کپی آیدی</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی -->
+  <main>
+    <!-- کارت دانلود بکاپ -->
+    <div class="box-wrap rgb-box">
+      <div class="card">
+        <h1>AmnezaVPN</h1>
+        <p>
+          برای دریافت آخرین نسخه فایل بکاپ و کانفیگ امنزیا روی دکمه‌های زیر کلیک کنید.
+        </p>
+
+        <div class="action-stack">
+          <div class="rgb-btn" style="width: 100%;">
+            <a id="backupLink" class="btn btn-download" href="amnezia_backup.json" download>
+              دانلود فایل بکاپ Amnezia
+            </a>
+          </div>
+
+          <div class="rgb-btn" style="width: 100%;">
+            <button class="btn btn-copy" type="button" onclick="copyBackupFile()">
+              کپی مستقیم محتوای بکاپ
+            </button>
+          </div>
+        </div>
+
+        <div id="statusText" class="status">فایل متصل: amnezia_backup.json</div>
+      </div>
+    </div>
+
+    <!-- بخش آموزش استفاده از بکاپ -->
+    <div id="backup-guide" class="box-wrap rgb-box guide-card">
+      <div class="card" style="text-align: right;">
+        <h2>آموزش استفاده از فایل بکاپ در AmneziaVPN</h2>
+        <ol class="guide-steps">
+          <li>ابتدا اپلیکیشن <strong>AmneziaVPN</strong> را روی گوشی یا سیستم خود باز کنید.</li>
+          <li>در این صفحه روی دکمه <strong>«دانلود فایل بکاپ Amnezia»</strong> بزنید تا فایل در دستگاه شما ذخیره شود.</li>
+          <li>وارد تنظیمات برنامه (آیکون چرخ‌دنده) شده و بخش <strong>Application / Backup</strong> (پشتیبان‌گیری و بازیابی) را انتخاب کنید.</li>
+          <li>گزینه <strong>Restore from backup</strong> (بازیابی از فایل بکاپ) را بزنید.</li>
+          <li>فایل دانلودشده <strong>amnezia_backup.json</strong> را از پوشه Downloads انتخاب کنید تا تمام سرورها و تنظیمات اضافه شوند.</li>
+          <li>به صفحه اصلی برنامه برگردید و دکمه <strong>Connect</strong> را بزنید.</li>
+        </ol>
+        <div class="guide-note">
+          💡 نکته: اگر فایل بکاپ آپدیت شد، فقط کافیست همین مراحل را دوباره با فایل جدید انجام دهید. برای دریافت فایل‌های جدیدتر همیشه از کانال <strong>@vpnclientpro3</strong> استفاده کنید.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- نوار پایین صفحه -->
+  <footer class="channel-bar">
+    <div class="channel-id">@vpnclientpro3</div>
+    <div class="btn-group">
+      <div class="rgb-btn">
+        <a class="btn btn-guide" href="#backup-guide">آموزش بکاپ</a>
+      </div>
+      <div class="rgb-btn">
+        <a class="btn btn-enter" href="https://t.me/vpnclientpro3" target="_blank" rel="noopener">ورود به کانال</a>
+      </div>
+      <div class="rgb-btn">
+        <button class="btn btn-copy" type="button" onclick="copyChannelId()">کپی آیدی</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- پیام اعلان -->
+  <div id="toast" class="toast">کپی شد!</div>
+
+  <script>
+    // فقط در صورت تغییر نام فایل بکاپ، این خط را ویرایش کنید:
+    const BACKUP_FILE = "amnezia_backup.json";
+    const CHANNEL_ID = "@vpnclientpro3";
+
+    document.getElementById("backupLink").href = BACKUP_FILE;
+    document.getElementById("statusText").textContent = "فایل متصل: " + BACKUP_FILE;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      }
+    }
+
+    function copyChannelId() {
+      copyText(CHANNEL_ID, "آیدی کانال کپی شد: " + CHANNEL_ID);
+    }
+
+    async function copyBackupFile() {
+      try {
+        const res = await fetch(BACKUP_FILE + "?v=" + Date.now());
+        if (!res.ok) throw new Error("فایل پیدا نشد");
+        const content = await res.text();
+        copyText(content, "محتوای فایل بکاپ کپی شد!");
+      } catch (e) {
+        showToast("خطا در خواندن فایل بکاپ (روی هاست یا گیت‌هاب اجرا کنید)");
+      }
+    }
+  </script>
+
+</body>
+</html>
